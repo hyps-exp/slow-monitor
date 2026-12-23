@@ -48,7 +48,7 @@ def parse_comment(comment_path, recorder_log_path):
 
     date = f"{parts[0]}-{parts[1]}"
     time = parts[2]
-    run_number = str(int(parts[4][1:].replace(']', '')))
+    run_number = str(int(parts[4].rstrip(']')))
     status = parts[5].split(':', 1)[0].strip()
     comment = parts[5].split(':', 1)[1].strip() if ':' in parts[5] else ''
     if status.startswith("START"):
