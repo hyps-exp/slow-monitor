@@ -1,4 +1,5 @@
 from datetime import datetime
+import os
 import requests
 from bs4 import BeautifulSoup
 import re
@@ -54,7 +55,7 @@ def parse(url):
 
   table = soup.find('table')
   if not table:
-    print('table not found')
+    print(f'[{os.path.basename(__file__)}] table not found')
     return
 
   # datetime

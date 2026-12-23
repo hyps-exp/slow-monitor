@@ -1,4 +1,5 @@
 import socket
+import os
 import re
 import sys
 
@@ -82,7 +83,7 @@ def main():
     for point in data_points:
       print(point)
   except Exception as e:
-    print(f'Error: {e}', file=sys.stderr)
+    print(f'[{os.path.basename(__file__)}] Error: {e}', file=sys.stderr)
   finally:
     close_socket()
 

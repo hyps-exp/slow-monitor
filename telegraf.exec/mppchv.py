@@ -42,7 +42,7 @@ if __name__ == '__main__':
     tmp_file = os.path.join(top_dir, f'tmp/{ip}/Current.txt')
     lines = read_file_lines(tmp_file)
     if not lines:
-      print(f"No data for IP: {ip}")
+      print(f"[{os.path.basename(__file__)}] No data for IP: {ip}")
       continue
     # Ping check
     response = os.system(f"ping -c 1 -w 2 {ip} > /dev/null")

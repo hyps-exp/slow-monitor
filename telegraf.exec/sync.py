@@ -41,4 +41,4 @@ line_protocol = generate_line_protocol(rsync_kekcc,
 if line_protocol:
   print(line_protocol)
 else:
-  print("No .dat file found.")
+  print(f"[{os.path.basename(__file__)}] No .dat file found.")
