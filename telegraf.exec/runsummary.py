@@ -95,6 +95,11 @@ def parse_comment(comment_path, recorder_log_path):
         if comment:
           current_run["Comment"] = comment
 
+    # A line without a status is a comment edit (e.g. "-> JUNK" added after STOP)
+    elif status == "":
+      if current_run and current_run["Run Number"] == run_number and comment:
+        current_run["Comment"] = comment
+
   # if current_run:
   #   run_summary.append(current_run)
   # print(run_summary)
