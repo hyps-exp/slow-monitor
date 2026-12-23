@@ -354,11 +354,13 @@ def send_to_influxdb(run_summary):
 
     # jst_time = datetime.strptime(run["Start Time"], "%Y %m/%d %H:%M:%S").replace(tzinfo=timezone(timedelta(hours=9)))
     # utc_time = jst_time.astimezone(timezone.utc)
+    # Escape backslash and double quote, which are special in a string field
+    comment = run["Comment"].replace('\\', '\\\\').replace('"', '\\"')
     line_protocol = (f'runsummary,'
                      f'run_number={int(run["Run Number"]):05d},'
                      f'start_time={run["Start Time"]} '
                      f'stop_time="{run["Stop Time"]}",'
-                     f'comment="{run["Comment"]}",'
+                     f'comment="{comment}",'
                      f'events="{run["Events"] if run["Events"] else ""}",'
                      f'datasize="{run["Data Size (bytes)"] if run["Data Size (bytes)"] else ""}",'
                      f'storage_ring_current="{run["Storage Ring Current"] if run["Storage Ring Current"] else ""}",'
