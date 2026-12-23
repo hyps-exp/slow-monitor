@@ -20,7 +20,7 @@ def read(path):
 def read_comment(path=comment_txt):
   last_line = read(path)
   if last_line:
-    last_colon_index = last_line.rfind(':')
+    last_colon_index = last_line.find(':', last_line.find(']'))
     if last_colon_index != -1:
       comment = last_line[last_colon_index + 1:].strip()
       mtime_ns = int(os.path.getmtime(path) * 1_000_000_000)
